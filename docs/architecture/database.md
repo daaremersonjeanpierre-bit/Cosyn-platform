@@ -258,8 +258,9 @@ Ces règles devront être garanties par des contraintes SQL "CHECK".
 Champs prévus :
 
 - "assigned_at" : date et heure obligatoires de l'attribution.
-- "assigned_by" : compte responsable de l'attribution ; peut être "NULL" pour une attribution automatique.
-- "assignment_reason" : motif facultatif de l'attribution.
+- "assigned_by" : compte responsable de l'attribution.
+- "assigned_by_service" : identifiant du service COSYN responsable d'une attribution automatique.
+- "assignment_reason" : motif facultatif.
 - "assignment_source" : origine de l'attribution.
 
 Valeurs autorisées pour "assignment_source" :
@@ -270,10 +271,11 @@ Valeurs autorisées pour "assignment_source" :
 
 Règles :
 
-- Si "assignment_source = 'admin'", "assigned_by" est obligatoire.
-- Pour "system" et "service", "assigned_by" peut être "NULL".
+- Si "assignment_source = 'admin'", "assigned_by" est obligatoire et "assigned_by_service" doit être NULL.
+- Si "assignment_source = 'system'" ou "'service'", "assigned_by_service" est obligatoire et "assigned_by" peut être NULL.
+- "assigned_by_service" identifie précisément le service responsable.
 - Les attributions automatiques doivent être enregistrées dans le journal d'audit.
-- Le mécanisme d'identification des services automatiques reste à préciser.
+- Ces règles devront être garanties par des contraintes SQL adaptées.
 
 8.7. Révocation
 
