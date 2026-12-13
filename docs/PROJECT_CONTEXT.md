@@ -73,10 +73,21 @@ Notifications
 
 Rôles et permissions
 
-- Architecture retenue : hybride.
-- Certains rôles seront globaux à COSYN.
-- D'autres seront propres à chaque module.
-- Le modèle détaillé reste à concevoir.
+- Modèle hybride à trois portées : globale, module et ressource.
+- Tables prévues : "roles", "permissions", "role_permissions" et "account_roles".
+- Un même Compte COSYN peut posséder plusieurs rôles simultanément.
+- Les rôles peuvent être permanents ou temporaires.
+- Les administrateurs globaux, administrateurs de modules et responsables autorisés de ressources peuvent attribuer des rôles, chacun dans son périmètre.
+- Les permissions des rôles actifs sont cumulatives dans leurs périmètres respectifs.
+- Les restrictions de sécurité explicites priment sur les autorisations ordinaires.
+- La suspension d'un compte bloque toutes ses permissions sans supprimer ses rôles.
+- Une révocation conserve l'attribution dans l'historique avec le statut "revoked".
+- Une nouvelle attribution crée un nouvel enregistrement.
+- La consultation du journal d'audit est limitée au périmètre de responsabilité.
+- Le journal est immuable, y compris pour les administrateurs globaux.
+- Les corrections sont enregistrées comme de nouveaux événements.
+- La conservation est indéfinie, avec archivage adapté et respect des obligations applicables.
+- Les opérations sensibles sont contrôlées côté serveur.
 
 Adresses COSYN
 
