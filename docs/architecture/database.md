@@ -235,22 +235,15 @@ La méthode technique de génération et de conservation de cet identifiant devr
 
 8.4. Portée de l'attribution
 
-Champ "scope_type", avec les valeurs autorisées :
+Un champ "resource_type" identifie le type de ressource, par exemple "shop".
 
-- "global"
-- "module"
-- "resource"
+Règles de nullabilité :
 
-Règles conditionnelles :
-
-Portée| "module_key"| "resource_id"
-"global"| NULL| NULL
-"module"| Obligatoire| NULL
-"resource"| Obligatoire| Obligatoire
+- Pour la portée "global", "resource_type" doit être "NULL".
+- Pour la portée "module", "resource_type" doit être "NULL".
+- Pour la portée "resource", "resource_type" est obligatoire.
 
 Ces règles devront être garanties par des contraintes SQL "CHECK".
-
-Un champ "resource_type" est également prévu pour identifier le type de ressource, par exemple "shop". Ses règles exactes de nullabilité restent à préciser.
 
 8.5. Dates de validité
 
