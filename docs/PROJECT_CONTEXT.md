@@ -6,7 +6,7 @@ Nom : COSYN Platform
 
 Mission :
 
-Rendre les services numériques essentiels et plus accessibles à tous les Haïtiens et connecter les personnes, les entreprises et les connaissances au sein d'un même écosystème.
+Rendre les services numériques essentiels  plus accessibles à tous les Haïtiens et connecter les personnes, les entreprises et les connaissances au sein d'un même écosystème.
 
 Vision : construire un écosystème numérique intégré, accessible, modulaire et évolutif.
 
