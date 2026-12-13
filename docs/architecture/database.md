@@ -151,30 +151,6 @@ La gestion des valeurs par défaut et des éventuelles préférences personnalis
 
 7. Rôles et permissions
 
-COSYN adopte un modèle hybride.
-
-Certains rôles s'appliquent à l'ensemble de la plateforme, tandis que d'autres sont limités à un module.
-
-Exemples de rôles possibles :
-
-- Administrateur global.
-- Modérateur global.
-- Administrateur de COSYN Market.
-- Vendeur de COSYN Market.
-- Contributeur de COSYN Encyclopedia.
-
-Tables à concevoir :
-
-- "roles" : définition des rôles.
-- "permissions" : définition des autorisations.
-- "user_roles" : attribution des rôles aux comptes.
-- "role_permissions" : association entre rôles et permissions.
-
-Le modèle devra distinguer clairement les rôles globaux des rôles propres aux modules.
-
-Les permissions devront être vérifiées côté serveur. L'interface ne constitue jamais une protection suffisante.
-
-Le détail des colonnes, contraintes et relations reste à définir.
 
 8. Adresses et messagerie COSYN
 
