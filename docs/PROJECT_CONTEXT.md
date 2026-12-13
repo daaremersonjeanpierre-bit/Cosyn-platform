@@ -116,6 +116,10 @@ Aucune migration SQL fonctionnelle n'a encore été mise en place.
 
 Les structures exactes des rôles, permissions, notifications et adresses électroniques restent à finaliser.
 
+Les décisions fonctionnelles sur les comptes, profils, préférences et le modèle de rôles et permissions sont confirmées. Les détails SQL, les contraintes, les politiques RLS et les fonctions serveur du système de rôles restent à concevoir.
+
+Aucune migration SQL fonctionnelle n'a encore été mise en place.
+
 7. Règles de collaboration
 
 1. Consulter ce document avant de reprendre le projet.
