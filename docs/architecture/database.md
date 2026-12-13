@@ -151,6 +151,114 @@ La gestion des valeurs par défaut et des éventuelles préférences personnalis
 
 7. Rôles et permissions
 
+COSYN adopte un modèle hybride à trois niveaux de portée :
+
+- Global : le rôle s'applique à l'ensemble de COSYN.
+- Module : le rôle s'applique à un module précis.
+- Ressource : le rôle s'applique à une ressource précise d'un module, par exemple une boutique dans COSYN Market.
+
+7.1. Tables prévues
+
+- "roles" : catalogue des rôles disponibles.
+- "permissions" : catalogue des autorisations.
+- "role_permissions" : association entre les rôles et les permissions.
+- "account_roles" : attribution des rôles aux comptes et définition de leur portée.
+- Une table dédiée au journal d'audit sera également prévue.
+
+7.2. Cumul des rôles
+
+Un même Compte COSYN peut posséder plusieurs rôles simultanément, dans différents modules et différentes ressources.
+
+Les permissions des rôles actifs sont cumulatives, chacune dans son périmètre. Les restrictions de sécurité explicites doivent primer sur les autorisations ordinaires.
+
+7.3. Attribution et délégation
+
+Les acteurs autorisés à attribuer des rôles sont :
+
+- Les administrateurs globaux, dans l'ensemble de COSYN.
+- Les administrateurs de modules, dans leur module.
+- Les propriétaires ou responsables autorisés de ressources, pour leurs ressources.
+
+Garde-fous :
+
+- Aucun acteur ne peut attribuer un rôle hors de son périmètre.
+- Aucun acteur ne peut déléguer une autorité supérieure à celle qu'il est autorisé à transmettre.
+- Un administrateur de module ne peut pas attribuer de rôle global ni intervenir dans un autre module.
+- Un propriétaire de ressource ne peut gérer que les rôles de sa ressource.
+- Les droits d'attribution et de révocation doivent être contrôlés côté serveur.
+
+7.4. Durée des rôles
+
+Les attributions peuvent être permanentes ou temporaires.
+
+- Une attribution permanente reste active jusqu'à sa révocation.
+- Une attribution temporaire possède une date d'expiration.
+- Un rôle temporaire cesse d'accorder des permissions à son expiration.
+- Une attribution peut être révoquée avant son expiration.
+
+7.5. Suspension d'un compte
+
+Lorsqu'un compte est suspendu :
+
+- Toutes ses permissions sont immédiatement bloquées.
+- Ses attributions de rôles sont conservées.
+- À la réactivation, seuls les rôles encore valides redeviennent actifs.
+- Les rôles expirés pendant la suspension ne sont pas réactivés.
+
+7.6. Révocation et réattribution
+
+Lorsqu'un rôle est retiré :
+
+- Son attribution reste conservée dans l'historique avec le statut "revoked".
+- La date de révocation et l'identité de l'acteur responsable sont enregistrées.
+- Un motif peut être ajouté.
+
+Si le même rôle est attribué à nouveau, une nouvelle attribution est créée. L'ancienne attribution n'est jamais réactivée.
+
+7.7. Journal d'audit
+
+Les événements sensibles liés aux rôles et aux permissions doivent être enregistrés.
+
+Le journal doit notamment conserver :
+
+- Le type d'opération.
+- Le compte concerné.
+- Le rôle concerné, si applicable.
+- Le périmètre concerné.
+- L'acteur responsable.
+- La date et l'heure.
+- Le motif éventuel.
+
+La consultation est limitée au périmètre de responsabilité :
+
+- Administrateurs globaux : historique global.
+- Administrateurs de modules : historique de leur module.
+- Propriétaires ou responsables autorisés : historique de leurs ressources.
+
+Les consultations du journal devraient elles-mêmes être enregistrées.
+
+7.8. Immutabilité et conservation
+
+Le journal d'audit est immuable, y compris pour les administrateurs globaux.
+
+- Aucun utilisateur ne peut modifier ou supprimer directement un événement.
+- Une correction doit créer un nouvel événement lié à l'événement initial.
+- L'auteur et la date de la correction sont conservés.
+- Les protections doivent être appliquées au niveau de la base de données et des accès serveur.
+
+La conservation est indéfinie, avec archivage adapté, sous réserve des obligations légales et des exigences de protection des données personnelles.
+
+7.9. Points restant à concevoir
+
+Avant les migrations SQL, il faudra préciser :
+
+- Les colonnes et contraintes exactes des tables.
+- Le catalogue initial des rôles et permissions.
+- Le modèle de propriété des ressources.
+- Les règles détaillées de délégation.
+- La structure du journal d'audit.
+- Les politiques RLS et les fonctions serveur d'autorisation.
+- Les mécanismes d'archivage et de sauvegarde.
 
 8. Adresses et messagerie COSYN
 
